@@ -1,0 +1,10 @@
+[MASTER]
+load-plugins=pylint_django
+django-settings-module=config.settings
+
+[MESSAGES CONTROL]
+disable=all
+enable=E,F,W0612
+
+[REPORTS]
+score=no

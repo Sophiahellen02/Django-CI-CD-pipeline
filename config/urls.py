@@ -15,7 +15,10 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.conf import settings
+from django.http import JsonResponse
 from django.urls import path
+from django.views.decorators.http import require_GET
 from rest_framework.routers import SimpleRouter
 from rest_framework.authtoken import views
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
@@ -25,7 +28,13 @@ router = SimpleRouter()
 
 router.register("users", UserProfileExampleViewSet, basename="users")
 
+
+@require_GET
+def health(request):
+    return JsonResponse({"status": "ok", "message": "Django CI/CD atualizado", "version": settings.DEPLOY_VERSION})
+
 urlpatterns = [
+    path("health/", health, name="health"),
     path("admin/", admin.site.urls),
     path("api/token-auth/", views.obtain_auth_token),
     path('schema/', SpectacularAPIView.as_view(), name='schema'),

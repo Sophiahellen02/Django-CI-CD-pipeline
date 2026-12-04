@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: pylint
+        name: Pylint Django
+        entry: python -m pylint --rcfile=.pylintrc
+        language: system
+        types: [python]
+        files: ^(config|users)/.*\.py$|^manage\.py$
+        exclude: /migrations/

@@ -1,3 +1,12 @@
 .env
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
+.coverage
+coverage.xml
+test-results.xml
+*.py[cod]
+db.sqlite3
 venv/
 __pycache__/
