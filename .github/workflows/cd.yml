@@ -1,0 +1,26 @@
+name: Deploy approved commit
+on:
+  workflow_call:
+    inputs:
+      commit_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: [self-hosted, Linux, X64, django-deploy]
+    concurrency:
+      group: django-production
+      cancel-in-progress: false
+    steps:
+      - name: Checkout approved commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit_sha }}
+          persist-credentials: false
+      - name: Deploy and verify
+        env:
+          DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+          DJANGO_ALLOWED_HOSTS: ${{ vars.DJANGO_ALLOWED_HOSTS }}
+        run: bash scripts/deploy.sh '${{ inputs.commit_sha }}'
