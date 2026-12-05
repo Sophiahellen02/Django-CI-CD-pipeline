@@ -1,6 +1,6 @@
 # Roteiro da apresentação presencial — 09/12/2026
 
-Este roteiro acompanha o [relatório técnico](../relatorio/relatorio_tecnico.pdf). Os três integrantes apresentam uma parte do fluxo e se preparam para responder perguntas sobre o pipeline completo. Os quatro cenários já têm execuções registradas no GitHub.
+Este roteiro acompanha o [relatório técnico](../relatorio/relatorio_tecnico.pdf). Os três integrantes apresentam uma parte do fluxo e se preparam para responder perguntas sobre o pipeline completo. As evidências abaixo são históricas, executadas no repositório de origem Andsonyz; configure e valide este destino antes da apresentação.
 
 | Bloco | Responsável | Demonstração e explicação |
 | --- | --- | --- |
@@ -21,3 +21,7 @@ Este roteiro acompanha o [relatório técnico](../relatorio/relatorio_tecnico.pd
 - Repetir o provisionamento e registrar um runner novo com a label `django-deploy`. Conferir `Idle` no GitHub antes da apresentação.
 - Manter abertas as URLs dos quatro cenários e o painel SonarQube. Guardar as evidências no relatório; a sessão temporária pode expirar.
 - Revisar perguntas sobre `needs: ci`, seleção do SHA, segredos fora do código, cobertura, Quality Gate e limites do SQLite/rollback.
+
+## Demonstração visual da atualização
+
+Siga o [tutorial de visualização](../tutorial-visualizacao.md). Abra a prévia da porta 8000 em `/` ao lado do GitHub Actions e mantenha a guia aberta. Publique por PR uma alteração de mensagem e de cor do cartão, com os testes atualizados. Após o merge e o deploy aprovado, observe a página recarregar e mostrar os commits anterior e atual em “Atualização confirmada”. Compare o SHA completo em `/health/` com o da execução. Um PR com testes falhos mantém a versão publicada; a causa da falha aparece no GitHub Actions.

@@ -13,8 +13,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'relatorio' / 'relatorio_tecnico.md'
-TARGET = ROOT / 'relatorio' / 'relatorio_tecnico.pdf'
+SOURCE = ROOT / 'docs' / 'relatorio' / 'relatorio_tecnico.md'
+TARGET = ROOT / 'docs' / 'relatorio' / 'relatorio_tecnico.pdf'
 font_directory = Path('C:/Windows/Fonts')
 if font_directory.exists():
     regular_font = font_directory / 'arial.ttf'

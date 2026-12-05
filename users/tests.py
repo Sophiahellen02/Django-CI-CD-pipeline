@@ -17,7 +17,19 @@ def test_health_reports_version(settings):
     settings.DEPLOY_VERSION = "abc123"
     response = APIClient().get("/health/")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "message": "Django CI/CD atualizado", "version": "abc123"}
+    assert response.json() == {"status": "ok", "message": "Versão 3 — minha mudança chegou!", "version": "abc123"}
+    assert "no-store" in response["Cache-Control"]
+
+
+def test_home_shows_deployed_version_and_message(settings):
+    settings.DEPLOY_VERSION = "abc123def456"
+    response = APIClient().get("/")
+    assert response.status_code == 200
+    content = response.content.decode()
+    assert "abc123def456" in content
+    assert "Versão 3 — minha mudança chegou!" in content
+    assert "GitHub Actions" in content
+    assert "no-store" in response["Cache-Control"]
 
 
 def test_health_rejects_post():

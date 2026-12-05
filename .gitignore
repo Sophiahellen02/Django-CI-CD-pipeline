@@ -10,3 +10,14 @@ test-results.xml
 db.sqlite3
 venv/
 __pycache__/
+
+# Local tooling and generated files are not final deliverables
+.vscode/
+.agents/
+.agents-cache/
+.agent/
+.skills/
+.agents.md.local
+agents/
+skills/
+.worktrees/

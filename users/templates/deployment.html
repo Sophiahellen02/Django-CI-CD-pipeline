@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Implantação em tempo real · Django CI/CD</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f3f7fb; color: #12233b; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    main { width: min(720px, calc(100% - 32px)); background: white; padding: clamp(24px, 5vw, 48px); border-radius: 24px; box-shadow: 0 16px 48px #173b6217; }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 48px); }
+    .eyebrow { color: #2764aa; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .intro { color: #46566b; line-height: 1.5; }
+    .release { margin: 28px 0; padding: 24px; border-radius: 18px; background: #fff4d6; border: 1px solid #e7c46a; }
+    .release strong { display: block; font-size: clamp(24px, 4vw, 36px); margin: 8px 0; }
+    .label { color: #405975; font-size: 14px; }
+    code { overflow-wrap: anywhere; font-size: 14px; }
+    .status { padding: 14px 18px; border-radius: 12px; background: #eaf7ee; color: #175d31; font-weight: 650; }
+    .status.waiting { background: #fff4d6; color: #714b00; }
+    .status.offline { background: #fff0ee; color: #8e2d22; }
+    .meta { color: #536477; font-size: 14px; }
+    a { color: #155eab; }
+    footer { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Demonstração de CI/CD</p>
+    <h1>Versão em execução</h1>
+    <p class="intro">Esta página consulta a aplicação a cada 3 segundos. Quando uma nova versão entra no ar, ela atualiza a tela automaticamente.</p>
+    <section class="release" aria-label="Versão publicada">
+      <span class="label">Mensagem publicada</span>
+      <strong>{{ message }}</strong>
+      <span class="label">Commit em execução</span><br>
+      <code id="version" data-version="{{ version }}" title="{{ version }}">{{ version|slice:":12" }}</code>
+    </section>
+    <p class="intro">Minha alteração passou pelo pipeline e apareceu nesta página.</p>
+    <p id="status" class="status" role="status" aria-live="polite">Aplicação disponível. Aguardando mudanças.</p>
+    <p id="checked" class="meta">Última consulta: aguardando</p>
+    <footer>
+      <a href="https://github.com/Sophiahellen02/Django-CI-CD-pipeline/actions" target="_blank" rel="noopener noreferrer">Ver etapas e erros no GitHub Actions</a>
+      <a href="/health/" target="_blank" rel="noopener noreferrer">Ver resposta de saúde</a>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const current = document.getElementById('version').dataset.version;
+      const status = document.getElementById('status');
+      const checked = document.getElementById('checked');
+      const storageKey = 'django-cicd-previous-version';
+      const previous = sessionStorage.getItem(storageKey);
+      if (previous && previous !== current) {
+        status.textContent = `Atualização confirmada: ${previous.slice(0, 12)} → ${current.slice(0, 12)}`;
+        sessionStorage.removeItem(storageKey);
+      }
+      let busy = false;
+      async function check() {
+        if (busy) return;
+        busy = true;
+        try {
+          const response = await fetch('/health/', {cache: 'no-store'});
+          if (!response.ok) throw new Error('Servidor indisponível');
+          const health = await response.json();
+          if (health.status !== 'ok' || typeof health.version !== 'string') throw new Error('Resposta inválida');
+          checked.textContent = `Última consulta: ${new Date().toLocaleTimeString('pt-BR')}`;
+          if (health.version !== current) {
+            status.className = 'status waiting';
+            status.textContent = 'Nova versão detectada. Atualizando a página…';
+            sessionStorage.setItem(storageKey, current);
+            location.reload();
+            return;
+          }
+          if (!status.textContent.startsWith('Atualização confirmada')) {
+            status.className = 'status';
+            status.textContent = 'Aplicação disponível. Aguardando mudanças.';
+          }
+        } catch (_) {
+          status.className = 'status offline';
+          status.textContent = 'Sem resposta do servidor; tentando novamente. A versão exibida pode estar desatualizada.';
+        } finally {
+          busy = false;
+        }
+      }
+      check();
+      setInterval(check, 3000);
+    })();
+  </script>
+</body>
+</html>
