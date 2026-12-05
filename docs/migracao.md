@@ -37,16 +37,20 @@ A validação Linux passou em contêiner descartável oficial `python:3.12-slim`
 
 Foram comparados 35 arquivos sem diferenças com o snapshot da origem, incluindo os artefatos de relatório. O PDF histórico foi preservado byte a byte. O JavaScript de atualização automática permaneceu idêntico; a diferença no template é o endereço do link para Actions. Os links Markdown locais foram conferidos após as movimentações.
 
+O gerador foi executado numa pasta temporária após a movimentação e produziu PDF legível de três páginas. Uma revisão independente do diff não encontrou regressões concretas.
+
+O [CI remoto do PR no destino](https://github.com/Sophiahellen02/Django-CI-CD-pipeline/actions/runs/47578320335) passou, incluindo Pylint, checks Django, pytest, Gunicorn, autenticação OIDC e Quality Gate SonarQube. O deploy ficou ignorado por ser PR. Essa execução comprova que o vínculo SonarQube do destino já funciona; não foi necessário alterá-lo.
+
 ## O que precisa ser configurado na conta do destino
 
 O código pode ser testado sem credenciais de produção. Já o SonarQube e o deploy real dependem de configuração externa feita por administradores:
 
-1. Criar/vincular projeto SonarQube Cloud ao **destino**, ativar Secretless analysis for GitHub Actions e análise pelo CI. A configuração da origem não se transfere por Git.
+1. Conferir o vínculo SonarQube Cloud ao **destino**, Secretless analysis for GitHub Actions e análise pelo CI. O CI deste PR já confirmou essa integração funcionando. Numa instalação nova, a configuração não se transfere por Git.
 2. Configurar o **Repository secret** `DJANGO_SECRET_KEY` e a variável `DJANGO_ALLOWED_HOSTS`. Não publicar os valores em arquivos.
 3. Registrar runner Linux x64 no destino com `django-deploy`; preparar a VM pelo script de provisionamento.
 4. Depois da revisão e aceite do PR, executar na `main`, abrir a porta 8000 e conferir o SHA publicado.
 
-O acesso disponível para preparar este PR permite push, mas não administração do repositório. Não foram modificados secrets, permissões ou instalações de aplicativos no destino. Não é possível afirmar que um deploy remoto novo foi validado apenas porque o código passou nos testes. O gate Sonar permanece obrigatório e pode impedir o CI até concluir a configuração acima.
+O acesso disponível para preparar este PR permite push, mas não administração do repositório. Não foram modificados secrets, permissões ou instalações de aplicativos no destino. Secrets e runner de deploy não foram auditados com esse acesso. Não é possível afirmar que um deploy remoto novo foi validado apenas porque o código passou nos testes. O gate Sonar permanece obrigatório.
 
 ## Evidências acadêmicas
 
