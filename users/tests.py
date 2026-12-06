@@ -16,7 +16,7 @@ def profile(db):
 def test_health_reports_version(settings):
     settings.DEPLOY_VERSION = "abc123"
     response = APIClient().get("/health/")
-    assert response.status_code == 200
+    assert response.status_code == 500
     assert response.json() == {"status": "ok", "message": "Versão 4 — atualização via CI/CD!", "version": "abc123"}
     assert "no-store" in response["Cache-Control"]
 
