@@ -125,7 +125,7 @@ Dependências e configurações permanecem na raiz para os comandos usuais de Py
 
 ## Relatório e evidências
 
-O [relatório PDF](docs/relatorio/relatorio_tecnico.pdf) e seu [Markdown](docs/relatorio/relatorio_tecnico.md) preservam evidências reais da origem. Os links históricos continuam apontando para onde as execuções ocorreram; não são evidências de deploy neste destino. Para regenerar:
+O [relatório PDF](docs/relatorio/relatorio_tecnico.pdf) e seu [Markdown](docs/relatorio/relatorio_tecnico.md) documentam a validação neste repositório de destino. As evidências incluem as falhas controladas nas execuções [47660507851](https://github.com/Sophiahellen02/Django-CI-CD-pipeline/actions/runs/47660507851) e [47662048131](https://github.com/Sophiahellen02/Django-CI-CD-pipeline/actions/runs/47662048131), e os deploys aprovados nas execuções [47657988040](https://github.com/Sophiahellen02/Django-CI-CD-pipeline/actions/runs/47657988040) e [47659739502](https://github.com/Sophiahellen02/Django-CI-CD-pipeline/actions/runs/47659739502). O comando abaixo gera um PDF a partir do Markdown e sobrescreve o arquivo PDF atual:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-report.txt
