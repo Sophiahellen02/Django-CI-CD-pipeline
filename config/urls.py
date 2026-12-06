@@ -29,7 +29,7 @@ from users.api.views import UserProfileExampleViewSet
 router = SimpleRouter()
 
 router.register("users", UserProfileExampleViewSet, basename="users")
-DEPLOY_MESSAGE = "Versão 3 — minha mudança chegou!"
+DEPLOY_MESSAGE = "Versão 4 — atualização via CI/CD!"
 
 
 @never_cache

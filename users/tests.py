@@ -17,7 +17,7 @@ def test_health_reports_version(settings):
     settings.DEPLOY_VERSION = "abc123"
     response = APIClient().get("/health/")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "message": "Versão 3 — minha mudança chegou!", "version": "abc123"}
+    assert response.json() == {"status": "ok", "message": "Versão 4 — atualização via CI/CD!", "version": "abc123"}
     assert "no-store" in response["Cache-Control"]
 
 
@@ -27,7 +27,7 @@ def test_home_shows_deployed_version_and_message(settings):
     assert response.status_code == 200
     content = response.content.decode()
     assert "abc123def456" in content
-    assert "Versão 3 — minha mudança chegou!" in content
+    assert "Versão 4 — atualização via CI/CD!" in content
     assert "GitHub Actions" in content
     assert "no-store" in response["Cache-Control"]
 
