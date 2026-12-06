@@ -17,7 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.conf import settings
 from django.http import JsonResponse
+from django.shortcuts import render
 from django.urls import path
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 from rest_framework.routers import SimpleRouter
 from rest_framework.authtoken import views
@@ -27,13 +29,22 @@ from users.api.views import UserProfileExampleViewSet
 router = SimpleRouter()
 
 router.register("users", UserProfileExampleViewSet, basename="users")
+DEPLOY_MESSAGE = "Versão 3 — minha mudança chegou!"
 
 
+@never_cache
 @require_GET
 def health(request):
-    return JsonResponse({"status": "ok", "message": "Django CI/CD atualizado", "version": settings.DEPLOY_VERSION})
+    return JsonResponse({"status": "ok", "message": DEPLOY_MESSAGE, "version": settings.DEPLOY_VERSION})
+
+
+@never_cache
+@require_GET
+def home(request):
+    return render(request, "deployment.html", {"message": DEPLOY_MESSAGE, "version": settings.DEPLOY_VERSION})
 
 urlpatterns = [
+    path("", home, name="home"),
     path("health/", health, name="health"),
     path("admin/", admin.site.urls),
     path("api/token-auth/", views.obtain_auth_token),
